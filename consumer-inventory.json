@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-08T23:59:00Z",
+  "method": "layered discovery per design Decision 5",
+  "method_limits": [
+    "private repositories not indexed by code search",
+    "non-GitHub forges and mirrors (GitLab, Forgejo) beyond feasible search",
+    "local clones and unpushed forks",
+    "GitHub code search rate limit (403) encountered 2026-12-08T23:59:48Z — search truncated to known candidates plus partial public results",
+    "retained nested validation_loop.preflight_check is safety net for undiscovered consumers"
+  ],
+  "consumers": [
+    {
+      "consumer": "redhat-developer/rhdh",
+      "pin": "dc7c805632ebb6b79a4b0890ef6da17fe8fc539d",
+      "pin_sha256": "6493021f96431dc55b330d553c543b3c8463a1987c8f62e911b37286cadd855c",
+      "harnesses": ["harness/code.yaml"],
+      "cli_version": "v0.43.0",
+      "cli_pin": "d5f36921ac754705619f38c637ef692873809fbc",
+      "source": "https://raw.githubusercontent.com/fullsend-ai/agents/dc7c805632ebb6b79a4b0890ef6da17fe8fc539d/harness/code.yaml#sha256=6493021f96431dc55b330d553c543b3c8463a1987c8f62e911b37286cadd855c",
+      "evidence": "direct inspection of .fullsend/harness/code.yaml via gh api"
+    },
+    {
+      "consumer": "redhat-developer/rhdh-plugins",
+      "pin": "ea29de9bb8b1729b04c0597b48a5c7aae62deb71",
+      "pin_sha256": "cfa49d4677cc4d6544fcf878e05b0f95620bbb62907289dbc5a22681a7679976",
+      "harnesses": ["harness/code.yaml", "harness/fix.yaml", "harness/review.yaml", "harness/triage.yaml"],
+      "cli_version": "v0.57.1",
+      "cli_pin": "d11de3ea0dde5aa652110b6716c19e000c426df7",
+      "source": "https://raw.githubusercontent.com/fullsend-ai/agents/ea29de9bb8b1729b04c0597b48a5c7aae62deb71/harness/code.yaml#sha256=cfa49d4677cc4d6544fcf878e05b0f95620bbb62907289dbc5a22681a7679976 (plus fix/review/triage at same commit)",
+      "evidence": "direct inspection of .fullsend/rhdh/harness/code.yaml via gh api"
+    },
+    {
+      "consumer": "openshift/osdctl",
+      "pin": "7ab05564b3c9c0ab20197e0c8572b5905ffd75ca",
+      "pin_sha256": "d10044d419789b3b965490a20f3ee58640e8fe3c708afc62b3b7abb3b89224a3",
+      "harnesses": ["harness/code.yaml", "harness/triage.yaml"],
+      "cli_version": "v0.58.0",
+      "cli_pin": "c34159a7bda2872758778b456b6fb9b9e211bd62",
+      "source": "https://raw.githubusercontent.com/fullsend-ai/agents/7ab05564b3c9c0ab20197e0c8572b5905ffd75ca/harness/code.yaml#sha256=d10044d419789b3b965490a20f3ee58640e8fe3c708afc62b3b7abb3b89224a3",
+      "evidence": "direct inspection of .fullsend/harness/code.yaml and triage.yaml via gh api"
+    }
+  ],
+  "floating_tag_audience": {
+    "reference": "fullsend-ai/agents@v0",
+    "note": "treated as class, not enumerable repositories; tag moves only at release cut from default branch after verification, so tag-pinned consumers advance only to verified content per design Decision 5"
+  },
+  "known_candidates_inspected": [
+    "fullsend-ai/fullsend (.fullsend/config.yaml — no agents harness pins, only qualityflow)",
+    "fullsend-ai/.fullsend (repos.yaml fleet manifest — no direct agents pins)",
+    "eval harness repos (agent-eval-harness, epic-creator, etc. — no agents harness pins found)"
+  ],
+  "code_search": {
+    "queries": [
+      "raw.githubusercontent.com/fullsend-ai/agents in:file",
+      "raw.githubusercontent.com/fullsend-ai/agents/harness in:file",
+      "fullsend-ai/agents@v0 in:file"
+    ],
+    "result": "partial — GitHub code search returned 28 hits for raw.githubusercontent.com/fullsend-ai/agents but subsequent paginated search hit API rate limit (403) at 2026-12-08T23:59:48Z; extending beyond GitHub to GitLab/Forgejo mirrors not feasible from this environment",
+    "additional_hits_beyond_known": "none confirmed beyond the three listed consumers; 438 total hits for agents path:.fullsend but most are config.yaml allowed_remote_resources prefixes without pins"
+  }
+}
